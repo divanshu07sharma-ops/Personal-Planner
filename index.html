@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6856e8">
+  <title>Daylight — Personal Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Daylight home">
+        <span class="brand-mark">D</span>
+        <span>Daylight</span>
+      </a>
+
+      <nav aria-label="Planner navigation">
+        <button class="nav-item active" data-view="today">
+          <span aria-hidden="true">◉</span> Today
+        </button>
+        <button class="nav-item" data-view="weekly">
+          <span aria-hidden="true">▦</span> Weekly
+        </button>
+        <button class="nav-item" data-view="notes">
+          <span aria-hidden="true">✎</span> Notes
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <span class="eyebrow">DAILY PROGRESS</span>
+          <strong id="sidebarPercent">0%</strong>
+          <div class="progress-track"><span id="sidebarProgress"></span></div>
+          <small id="sidebarCount">0 tasks completed</small>
+        </div>
+        <button class="icon-button" id="themeToggle" aria-label="Switch color theme">☾</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+        <div>
+          <p class="eyebrow" id="todayLabel">YOUR PERSONAL PLANNER</p>
+          <h1 id="pageTitle">Good morning!</h1>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="focusButton" title="Focus mode">◐</button>
+          <div class="avatar" aria-label="Your profile">ME</div>
+        </div>
+      </header>
+
+      <section class="view active" id="todayView">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="date-line" id="fullDate"></p>
+            <h2>Make today <em>yours.</em></h2>
+            <p>Plan the good stuff. Forget perfect. Keep moving.</p>
+          </div>
+          <div class="hero-sticker" aria-hidden="true">NO<br>PERFECT<br>DAYS</div>
+          <div class="quote">
+            <span>“</span>
+            <p id="dailyQuote">Small steps every day become remarkable results.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel tasks-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">TO-DO LIST</p>
+                <h2>Things I’m doing</h2>
+              </div>
+              <span class="count-badge" id="taskCount">0</span>
+            </div>
+
+            <form class="add-task" id="taskForm">
+              <input id="taskInput" maxlength="120" placeholder="Add a task..." aria-label="New task" required>
+              <button type="submit" aria-label="Add task">＋</button>
+            </form>
+
+            <div class="task-filters" aria-label="Filter tasks">
+              <button class="active" data-filter="all">All</button>
+              <button data-filter="active">Active</button>
+              <button data-filter="done">Done</button>
+            </div>
+
+            <ul class="task-list" id="taskList"></ul>
+            <div class="empty-state" id="taskEmpty">
+              <span>✓</span>
+              <p>Add your first task to begin.</p>
+            </div>
+          </section>
+
+          <section class="panel planner-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">DAILY PLANNER</p>
+                <h2>Where the hours go</h2>
+              </div>
+              <button class="text-button" id="clearSchedule">Clear all</button>
+            </div>
+            <div class="schedule" id="schedule"></div>
+          </section>
+
+          <section class="panel note-preview">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">DAILY NOTE</p>
+                <h2>A quick reflection</h2>
+              </div>
+              <button class="text-button" data-open-notes>Open notes →</button>
+            </div>
+            <textarea id="quickNote" placeholder="What is on your mind?" aria-label="Quick daily note"></textarea>
+            <div class="save-status" id="quickNoteStatus">Saved automatically</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="weeklyView">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">WEEKLY OVERVIEW</p>
+            <h2>Your week at a glance</h2>
+            <p>Map out the big picture and make space for what matters.</p>
+          </div>
+          <div class="week-controls">
+            <button class="icon-button" id="previousWeek" aria-label="Previous week">‹</button>
+            <strong id="weekRange"></strong>
+            <button class="icon-button" id="nextWeek" aria-label="Next week">›</button>
+          </div>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+      </section>
+
+      <section class="view" id="notesView">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">DAILY NOTES</p>
+            <h2>Capture your thoughts</h2>
+            <p>A calm place for ideas, reflections, and everything in between.</p>
+          </div>
+          <span class="save-status" id="noteStatus">Saved automatically</span>
+        </div>
+        <div class="notes-layout">
+          <section class="panel note-editor">
+            <input id="noteTitle" maxlength="80" placeholder="Untitled note" aria-label="Note title">
+            <textarea id="dailyNote" placeholder="Start writing..." aria-label="Daily note"></textarea>
+          </section>
+          <aside class="panel note-guide">
+            <p class="eyebrow">TODAY’S PROMPTS</p>
+            <button data-prompt="What went well today?">What went well today?</button>
+            <button data-prompt="What did I learn?">What did I learn?</button>
+            <button data-prompt="What can I improve tomorrow?">What can I improve tomorrow?</button>
+            <button data-prompt="What am I grateful for?">What am I grateful for?</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
